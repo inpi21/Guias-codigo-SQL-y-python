@@ -1,0 +1,46 @@
+***Sort
+df_sorted = df.sort_values(by='column', ascending=False)
+
+***Dupliate
+df_unique = df_sorted.drop_duplicates(subset='user_id', keep='first')
+df_unique = df_unique.reset_index(drop=True)
+
+
+***Borrar columna
+df_ll = df_ll.drop(columns=['request'])
+
+***Unir tablas
+df_final = pd.concat([df_ll, df_ll_hist], ignore_index=True)
+
+***Cambios de formatos
+df_ll['request'] = df_ll['request'].str.decode('utf-8')
+
+
+***Agrupaciones
+# Agrupar por 'id_client' y 'keyType' y contar los 'trace_id' únicos
+# El método .nunique() cuenta los valores únicos en una columna
+# El método .unstack() pivotea los valores de 'keyType' en nuevas columnas
+pivot_df = df_ll.groupby(['id_client', 'keyType'])['trace_id'].nunique().unstack(fill_value=0)
+
+
+***Totales
+# Agregar una columna 'Total' que es la suma de todas las columnas por fila (eje 1)
+pivot_df['Total'] = pivot_df.sum(axis=1)
+
+# Agregar una columna que sume algunas columnas por fila (eje 1)
+df_llaves_pivot['Llaves_registradas'] = df_llaves_pivot[['email', 'username']].sum(axis=1)
+
+# contar las columnas con valores mayores a cero en cada fila.
+# Se crea una máscara booleana (True/False) y luego se suma a lo largo de las filas (axis=1),
+pivot_df['cantidad_keyType_distintos'] = (pivot_df > 0).sum(axis=1)
+
+
+***Cambiar nombre de columnas
+# A columnas especificas
+df = df.rename(columns={'Edad': 'Años'})
+
+# A todas
+df.columns = ['ID', 'Years', 'Dept']
+df = df.set_axis(['NombreNuevo', 'Años', 'DeptoNuevo'], axis=1)
+
+***Str
